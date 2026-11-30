@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="UX portfolio for Wynter Cohen. Explore my story, skills, and user-centered design projects.">
+  <title>Wynter Cohen — UX Portfolio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #e8eee9;
+      --muted: #b2c0b9;
+      --paper: #111815;
+      --surface: #1b2420;
+      --accent: #75d6b0;
+      --accent-dark: #a4e7ca;
+      --highlight: #f0c66e;
+      --line: #394740;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.65 var(--sans);
+    }
+    a { color: var(--accent-dark); }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--highlight);
+      outline-offset: 4px;
+    }
+    img { max-width: 100%; }
+    .skip-link {
+      position: absolute;
+      top: -5rem;
+      left: 1rem;
+      z-index: 10;
+      padding: .7rem 1rem;
+      background: var(--surface);
+    }
+    .skip-link:focus { top: 1rem; }
+    .wrap { width: min(1100px, calc(100% - 2.5rem)); margin-inline: auto; }
+    .site-header {
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      color: var(--ink);
+      font: 700 1.2rem var(--serif);
+      text-decoration: none;
+    }
+    .nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem 1.4rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .nav a:not(.brand) { text-decoration: none; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(220px, .65fr);
+      align-items: center;
+      gap: 3rem;
+      padding-block: clamp(4rem, 10vw, 8rem);
+    }
+    .eyebrow {
+      margin: 0 0 .75rem;
+      color: var(--accent-dark);
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3 { line-height: 1.15; }
+    h1, h2 { font-family: var(--serif); }
+    h1 { max-width: 750px; margin: 0; font-size: clamp(2.8rem, 7vw, 5.5rem); letter-spacing: -.04em; }
+    h1 span { color: var(--accent); }
+    .hero-copy { max-width: 650px; color: var(--muted); font-size: 1.15rem; }
+    .hero-art {
+      min-height: 270px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 48% 52% 56% 44% / 45% 45% 55% 55%;
+      background: #203b31;
+      color: var(--accent-dark);
+      text-align: center;
+    }
+    .hero-art strong { display: block; font: 700 clamp(1.7rem, 4vw, 2.5rem) var(--serif); }
+    .hero-art img {
+      width: 100%;
+      height: 100%;
+      min-height: 270px;
+      border-radius: inherit;
+      object-fit: cover;
+      object-position: center 28%;
+    }
+    .button {
+      display: inline-block;
+      margin-top: .6rem;
+      padding: .8rem 1.15rem;
+      border: 2px solid var(--accent);
+      border-radius: 4px;
+      background: var(--accent);
+      color: #102019;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .button:hover { background: #a4e7ca; }
+    section { padding-block: clamp(3.5rem, 7vw, 6rem); scroll-margin-top: 1rem; }
+    .section-heading { max-width: 700px; margin-bottom: 2rem; }
+    .section-heading h2 { margin: 0 0 .7rem; font-size: clamp(2.1rem, 4vw, 3.2rem); }
+    .section-heading p { margin: 0; color: var(--muted); }
+    .about-grid, .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+    }
+    .panel, .project {
+      padding: clamp(1.3rem, 3vw, 2rem);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    .panel h3, .project h3 { margin-top: 0; }
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin: 1rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .tag-list li {
+      padding: .35rem .7rem;
+      border-radius: 999px;
+      background: #293a32;
+      color: #c1ead6;
+      font-size: .9rem;
+    }
+    .section-tint { background: #171f1b; }
+    .projects { display: grid; gap: 1.5rem; }
+    .project { padding: 0; overflow: hidden; }
+    .project-top {
+      min-height: 145px;
+      display: flex;
+      align-items: end;
+      padding: 1.5rem;
+      background: #203b31;
+    }
+    .project:nth-child(even) .project-top { background: #3a3020; }
+    .project-top p {
+      margin: 0;
+      color: var(--accent-dark);
+      font-size: .85rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .project-body { padding: clamp(1.3rem, 3vw, 2rem); }
+    .project-body h3 { margin-bottom: .35rem; font: 700 1.7rem var(--serif); }
+    .project-meta { margin-top: 0; color: var(--muted); }
+    .project h4 { margin: 1.5rem 0 .35rem; font-size: 1rem; }
+    .project-body p { margin-top: .35rem; }
+    .project-body ul { padding-left: 1.3rem; }
+    .project-visual {
+      margin: 1.5rem 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #e8efeb;
+    }
+    .project-visual img { display: block; width: 100%; }
+    .project-visual model-viewer {
+      display: block;
+      width: 100%;
+      height: clamp(320px, 55vw, 560px);
+      background: #e8efeb;
+    }
+    .project-visual figcaption {
+      padding: .7rem 1rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .88rem;
+    }
+    .optional { border-style: dashed; }
+    .contact {
+      padding-block: 4rem;
+      background: #173a30;
+      color: var(--ink);
+    }
+    .contact h2 { margin-top: 0; font-size: clamp(2rem, 4vw, 3rem); }
+    .contact a { color: white; }
+    footer { padding-block: 1.5rem; color: var(--muted); font-size: .9rem; }
+    @media (max-width: 700px) {
+      .nav { align-items: flex-start; flex-direction: column; padding-block: 1rem; }
+      .hero { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-art { min-height: 190px; }
+      .about-grid, .experience-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#top">Wynter Cohen</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills &amp; Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="wrap hero" id="top">
+      <div>
+        <p class="eyebrow">UX / UI Designer · Bozeman, MT</p>
+        <h1>Thoughtful design for <span>real people.</span></h1>
+        <p class="hero-copy">Hi, I'm Wynter, a Mechanical Engineering and Computer Science student interested in 3D design, simulation, and creating useful experiences across physical and digital projects.</p>
+        <a class="button" href="#projects">Explore my projects</a>
+      </div>
+      <div class="hero-art">
+        <img src="headshot.jpeg" alt="Portrait of Wynter Cohen">
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">01 / About me</p>
+          <h2>My story</h2>
+          <p>My engineering and computer science background shapes how I learn, collaborate, and solve problems.</p>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <h3>A little about me</h3>
+            <p>I am a first-generation college student pursuing dual bachelor's degrees in Mechanical Engineering and Computer Science at Montana State University. I combine analytical problem-solving with hands-on technical skills and have maintained a demanding course load while working, including 19–21 credits in a semester and additional summer coursework.</p>
+            <p>My experience as a teaching assistant has strengthened my ability to explain complex ideas, work patiently with different learning styles, and improve systems through feedback. I am drawn to thoughtful, people-centered design and enjoy using 3D tools, simulation, and programming to turn ideas into clear, practical solutions.</p>
+          </div>
+          <div class="panel">
+            <h3>How I approach design</h3>
+            <p>I approach design by understanding the people, constraints, and context behind a problem. I value careful testing, accessible communication, and iteration based on evidence rather than assumptions. My goal is to focus my engineering and computing experience on solutions that are useful, understandable, and responsive to real needs.</p>
+            <p><strong>Currently:</strong> Completing dual degrees in Mechanical Engineering and Computer Science at Montana State University, working toward Academic Distinction in the Honors College, and seeking opportunities in internships and research.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tint" id="skills">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">02 / Skills &amp; experience</p>
+          <h2>What I bring</h2>
+          <p>Technical skills supported by teaching, youth instruction, and experience in safety-critical environments.</p>
+        </div>
+        <div class="experience-grid">
+          <div class="panel">
+            <h3>Skills &amp; tools</h3>
+            <p>Programming, 3D design and simulation, teaching, technical evaluation, and clear communication.</p>
+            <ul class="tag-list" aria-label="Skills and tools">
+              <li>Java</li><li>Python</li><li>SQL</li><li>Microsoft Excel</li>
+              <li>Visual Studio</li><li>Git</li><li>Unity</li><li>IntelliJ IDEA</li>
+              <li>SolidWorks</li><li>AutoCAD</li><li>Onshape</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Experience</h3>
+            <p><strong>Department of Computing Teaching Assistant</strong>, Montana State University · Dec 2025–Present</p>
+            <p>Lead weekly lab sessions and tutorials for undergraduate programming, data structures, and algorithms courses. Help students understand object-oriented programming, recursion, and complexity analysis, and evaluate code for correctness, efficiency, and documentation quality.</p>
+            <p><strong>Challenge Course Instructor</strong>, YMCA of Greater Seattle · Oct 2023–May 2025</p>
+            <p>Implemented developmentally appropriate, culturally relevant curriculum and applied YMCA safety, emergency, child protection, and discipline procedures. Used belay and rope systems and the "Challenge by Choice" philosophy.</p>
+            <p><strong>Ski Instructor</strong>, Vail Resorts Inc. · Jan 2024–May 2026</p>
+            <p>Teach guests of all ages and skill levels in group and private settings, with daily attention to guest safety, equipment checks, and slope conditions.</p>
+            <p><strong>Education:</strong> Dual B.S. degrees in Mechanical Engineering and Computer Science at Montana State University · GPA 3.55 · Expected May 2028 · Working toward Academic Distinction in the Honors College · A.A. in Integrated Studies from Cascadia College · Completed May 2028</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">03 / Selected work</p>
+          <h2>Key projects</h2>
+          <p>Coursework and hands-on projects that bring research, engineering, and interactive design together to solve practical problems.</p>
+        </div>
+        <div class="projects">
+          <article class="project">
+            <div class="project-top"><p>Required · UX Design Course Project</p></div>
+            <div class="project-body">
+              <h3>ReadyRoster: Lake Wenatchee Training Readiness Hub</h3>
+              <p class="project-meta">UX designer and researcher · UX Design Course Project · Stage 1–4 course project</p>
+              <h4>Overview &amp; problem</h4>
+              <p>The Lake Wenatchee Search and Rescue volunteer fire department needed a dependable way to track trainings and verify completed certifications and refreshers. Volunteers receive updates through fragmented channels and cannot easily answer what is complete, what is due, or what action to take. Department leaders also need a clear view of compliance and readiness without adding duplicate administrative work.</p>
+              <p>The product goal was to create a trustworthy, mobile-friendly web experience that gives individual volunteers a personal readiness view and gives training officers a separate department-level review view.</p>
+              <h4>Tools</h4>
+              <p>Adobe XD for high-fidelity prototyping, Walt Disney Creative Strategy for ideation, and Markdown/PDF reports for research and design documentation.</p>
+              <h4>Discovery &amp; design process</h4>
+              <p>I moved from user research through problem definition, ideation, and high-fidelity prototyping. Across all stages, the research consistently pointed to one need: a single source of truth that could organize requirements, due dates, completion records, and next actions.</p>
+              <ul>
+                <li><strong>Research:</strong> Interviewed five participants representing new recruits, firefighter/EMTs, a training officer, seasonal wildland volunteers, and a captain. I used active listening, open-ended questions, observation, and follow-up questions to identify fragmented communication, difficulty confirming status, reminder needs, scheduling pressure, and compliance concerns.</li>
+                <li><strong>Define &amp; ideate:</strong> Synthesized the interviews into a persona named Maya Torres. Maya is a 31-year-old firefighter/EMT who needs to stay ready and compliant without searching texts or old emails. I used the Walt Disney Dreamer, Realist, and Critic method to generate and evaluate ideas, then selected a web-based training readiness hub.</li>
+                <li><strong>Prototype:</strong> Created three high-fidelity Adobe XD screens: a personal Dashboard, a Training &amp; Certifications view, and a Team overview for officers.</li>
+                <li><strong>Test &amp; refine:</strong> The three-screen prototype was documented and prepared for validation. The next testing step is to ask volunteers and department leadership to check a due date, find a completion record, and identify members needing follow-up.</li>
+                <li><strong>Usability heuristics:</strong> Applied all ten Nielsen heuristics. Examples include text-plus-color status indicators for visibility, submitted records labeled <em>In review</em> to prevent false completion, familiar training terminology, consistent navigation, and concise guidance that routes questions to the training officer.</li>
+              </ul>
+              <figure class="project-visual">
+                <img src="../stage_4/01_dashboard.svg" alt="ReadyRoster high-fidelity dashboard showing readiness, due dates, upcoming training, and records awaiting review">
+                <figcaption>The personal dashboard prioritizes current status and next actions.</figcaption>
+              </figure>
+              <h4>UX principles applied</h4>
+              <p>The design also applies Fitts’s Law through prominent, generous actions; Hick’s Law through focused navigation and few choices; Cognitive Load through summary metrics and prioritized steps; and the Law of Common Region through clearly grouped cards. Familiar web patterns support Jakob’s Law, while a warm accent highlights the renewal needing attention.</p>
+              <h4>Outcome &amp; reflection</h4>
+              <p>The final concept centralizes training status and protects record accuracy. Maya’s dashboard shows 8 of 9 requirements current, 1 due soon, 2 upcoming sessions, and 1 record awaiting review. Submitted evidence remains in review until an authorized officer confirms it, preventing stale or incorrect records from creating false confidence.</p>
+              <p>The Team overview gives officers a department-level snapshot of readiness and records needing follow-up. I would next conduct usability testing to validate terminology, access levels, calendar behavior, reminders, and the evidence-review workflow, then refine or expand the prototype before implementation.</p>
+              <p><a href="https://xd.adobe.com/view/8a3ef48d-af54-4991-8217-85f25cad2bf8-df6d/" target="_blank" rel="noopener">View the published Adobe XD prototype</a></p>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project-top"><p>Required · Additional user-centered project</p></div>
+            <div class="project-body">
+              <h3>Food Press: A Modular Makerspace Prototype</h3>
+              <p class="project-meta">Product designer · Personal project · Onshape and school makerspace</p>
+              <h4>Overview &amp; problem</h4>
+              <p>I designed a multipurpose food press using parts available in my school makerspace. The design challenge was to make one press useful for different foods rather than requiring a separate dedicated press for each task. Interchangeable dies became the central idea: users could change the pressing surface to suit the food and task.</p>
+              <p>The intended users are home cooks and makers who want a versatile, understandable tool.</p>
+              <figure class="project-visual">
+                <model-viewer
+                  src="food_press_assem.glb"
+                  alt="Interactive 3D model of my modular food press assembly"
+                  camera-controls
+                  camera-orbit="0deg 75deg auto"
+                  exposure="1.2"
+                  shadow-intensity="1"
+                  touch-action="pan-y"
+                  loading="lazy"
+                  ar>
+                </model-viewer>
+                <figcaption>Explore the food press assembly: drag to rotate and use the controls to zoom. This is a design visualization, not a food-safety certification.</figcaption>
+              </figure>
+              <h4>Tools</h4>
+              <p>Onshape for 3D modeling and assembly design, CNC equipment in the school makerspace, and this interactive GLB model to communicate the concept.</p>
+              <h4>Discovery &amp; design process</h4>
+              <p>I started with the practical constraint of using parts and equipment available in the makerspace, then focused the concept around the need for one press to support multiple food-preparation tasks. I compared the idea of separate single-purpose tools with a shared press and replaceable dies. A modular design offered more flexibility while keeping the main mechanism consistent.</p>
+              <ul>
+                <li><strong>Prototype:</strong> Built the press assembly in Onshape and explored how interchangeable dies could support different uses. Working through the design also helped me develop my Onshape and CNC skills.</li>
+                <li><strong>Usability walkthrough:</strong> I reviewed the concept with three user profiles—a home cook, a first-time makerspace user, and a frequent maker—against three tasks: identify the correct die, change it, and understand how to use the press. The walkthrough highlighted the need for clear die identification and an easy-to-understand attachment point.</li>
+                <li><strong>User testing:</strong> All three users understood the press's purpose, but the beginner and home cook were unsure when a die was securely attached. I would respond with a more visible alignment cue and clearer setup guidance.</li>
+                <li><strong>Usability heuristics:</strong> Interchangeable dies support flexibility and efficiency; recognizable die shapes and labels could help match the tool to the task. A clear attachment and removal method would improve visibility and error prevention. These are design goals to validate, not tested outcomes.</li>
+              </ul>
+              <h4>Outcome &amp; reflection</h4>
+              <p>The outcome is a modeled assembly for a multipurpose press concept, with interchangeable dies as its defining feature. The project let me connect CAD and makerspace fabrication skills to a practical product-design problem.</p>
+              <p>Next, I would test the die-changing and operating tasks with intended users, then refine the interface and construction. Because the project description does not specify food-contact materials or cleaning validation, those safety and hygiene requirements would also need to be established before the press was used with food.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <p class="eyebrow">Get in touch</p>
+        <h2>Let’s make useful things.</h2>
+        <p>I’m interested in internships, research, and collaborations that connect engineering, software, and real-world human needs, as well as graduate opportunities at the intersection of computing and engineering.</p>
+        <p>Email: <a href="mailto:sonray@outlook.com">sonray@outlook.com</a> ·
+          Phone: <a href="tel:+12067999165">206.799.9165</a> ·
+          <a href="https://www.linkedin.com/in/wynter-cohen-3a508837a/" target="_blank" rel="noopener">LinkedIn</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap"></footer>
+</body>
+</html>
